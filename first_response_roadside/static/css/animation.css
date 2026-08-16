@@ -1,0 +1,43 @@
+@keyframes imageReveal {
+    0% { opacity: 0; transform: scale(0.96); filter: brightness(0.3) blur(2px); }
+    100% { opacity: 1; transform: scale(1); filter: brightness(1) blur(0); }
+}
+
+.cinematic-image-card {
+    animation: imageReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.05);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinematic-image-card:hover {
+    transform: scale(1.015);
+    border-color: rgba(220, 38, 38, 0.4);
+    box-shadow: 0 0 40px rgba(220, 38, 38, 0.2);
+}
+
+.glow-text-pulse {
+    animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+.emergency-pulse-card {
+    animation: cardPulse 2.5s ease-in-out infinite;
+}
+
+.view-transition {
+    animation: viewEnter 0.3s ease-out;
+}
+
+@keyframes textGlow {
+    from { text-shadow: 0 0 0 rgba(220, 38, 38, 0); }
+    to { text-shadow: 0 0 12px rgba(220, 38, 38, 0.8); }
+}
+
+@keyframes cardPulse {
+    0%, 100% { box-shadow: 0 0 0 rgba(220, 38, 38, 0); }
+    50% { box-shadow: 0 0 24px rgba(220, 38, 38, 0.12); }
+}
+
+@keyframes viewEnter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}

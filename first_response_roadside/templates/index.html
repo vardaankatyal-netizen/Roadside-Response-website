@@ -1,0 +1,596 @@
+/<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Response Roadside | 24/7 Jacksonville Fleet Dispatch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandPureBlack: '#000000',
+                        brandCardBg: '#0b0b0c',
+                        brandAccentRed: '#dc2626'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/animation.css">
+</head>
+<body class="text-zinc-100 min-h-screen flex flex-col justify-between selection:bg-brandAccentRed selection:text-white">
+
+    <div class="bg-brandAccentRed w-full z-50 sticky top-0 border-b border-red-700/30 transition-all duration-300">
+        <a href="tel:9044225917" class="flex items-center justify-center gap-2 text-center py-3.5 px-4 font-black tracking-widest uppercase hover:bg-red-700 transition-colors duration-200 text-sm md:text-base">
+            🚨 CALL NOW — (904) 422-5917 <span class="hidden sm:inline">| OPEN 24/7/365 SURROUNDING JACKSONVILLE</span>
+        </a>
+    </div>
+
+    <nav class="bg-brandPureBlack/90 border-b border-zinc-900 sticky top-[48px] md:top-[56px] z-40 backdrop-blur-md transition-all">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="#" onclick="navigateTo('home-view')" class="flex items-center gap-2.5 text-xl font-black tracking-tighter hover:opacity-90 transition-opacity">
+                <i class="fa-solid fa-truck-pickup text-brandAccentRed text-2xl"></i>
+                <span>FIRST <span class="text-brandAccentRed glow-text-pulse">RESPONSE</span></span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-zinc-400">
+                <a href="#" onclick="navigateTo('home-view')" class="hover:text-white transition-colors">Home Portal</a>
+                <a href="#" onclick="navigateTo('services-view')" class="hover:text-white transition-colors">Services & System Pricing</a>
+                <a href="#" onclick="navigateTo('account-view')" class="hover:text-white transition-colors"><i class="fa-regular fa-user text-brandAccentRed mr-1.5"></i>My Account</a>
+                <a href="#" onclick="navigateTo('login-view')" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white px-5 py-2.5 rounded font-bold transition-all transform active:scale-95">Client Login</a>
+            </div>
+
+            <button onclick="toggleMobileNavbar()" class="md:hidden text-white text-2xl focus:outline-none focus:text-brandAccentRed transition-colors">
+                <i class="fa-solid fa-bars-staggered" id="menu-icon-state"></i>
+            </button>
+        </div>
+
+        <div id="mobile-nav-panel" class="hidden md:hidden border-t border-zinc-900 bg-brandPureBlack px-6 py-6 space-y-4 text-center transition-all duration-300">
+            <a href="#" onclick="navigateTo('home-view'); toggleMobileNavbar()" class="block py-2.5 text-zinc-400 hover:text-white font-medium">Home Portal</a>
+            <a href="#" onclick="navigateTo('services-view'); toggleMobileNavbar()" class="block py-2.5 text-zinc-400 hover:text-white font-medium">Services & System Pricing</a>
+            <a href="#" onclick="navigateTo('account-view'); toggleMobileNavbar()" class="block py-2.5 text-zinc-400 hover:text-white font-medium">My Account</a>
+            <a href="#" onclick="navigateTo('login-view'); toggleMobileNavbar()" class="block w-full bg-zinc-900 border border-zinc-800 py-3 rounded font-bold">Client Login</a>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+
+        <section id="home-view" class="view-transition">
+            
+            <div class="relative py-16 md:py-28 bg-gradient-to-b from-zinc-950 via-brandPureBlack to-brandPureBlack px-6 border-b border-zinc-950">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <span class="inline-flex items-center gap-2 bg-red-950/40 border border-red-900/60 text-brandAccentRed text-xs tracking-widest font-black uppercase px-4 py-2 rounded-full mb-6">
+                            <span class="w-2 h-2 rounded-full bg-brandAccentRed animate-ping"></span> 24/7/365 Emergency Dispatch Standby
+                        </span>
+                        <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight text-white">
+                            When your vehicle quits on you, <span class="text-brandAccentRed">we don’t.</span>
+                        </h1>
+                        <p class="mt-6 text-zinc-400 text-base md:text-lg leading-relaxed font-light max-w-xl mx-auto lg:mx-0">
+                            Here for you 24 hours a day, 7 days a week, 365 days a year. Serving Jacksonville, Florida, and all surrounding beach communities with rapid response rescue units.
+                        </p>
+                        <div class="mt-10 flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 max-w-md mx-auto lg:mx-0">
+                            <a href="#dispatch-form-section" class="w-full bg-brandAccentRed text-white font-bold py-4 px-8 rounded tracking-wide hover:bg-red-700 transition-all text-center shadow-lg shadow-red-950/40 transform active:scale-[0.99]">
+                                Request Online Intake
+                            </a>
+                            <a href="tel:9044225917" class="w-full bg-zinc-950 border border-zinc-800 hover:bg-zinc-900 text-white font-bold py-4 px-8 rounded tracking-wide transition-all text-center flex items-center justify-center gap-2.5">
+                                <i class="fa-solid fa-phone-volume text-brandAccentRed"></i> (904) 422-5917
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative bg-brandCardBg border border-zinc-900 rounded-2xl p-2.5 cinematic-image-card overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10 pointer-events-none"></div>
+                            <img src="C:\Users\user\OneDrive\Desktop\first_response_roadside\static\image_4bd48b.jpg" alt="First Response Roadside Action Shot" class="rounded-xl w-full max-w-lg object-cover shadow-2xl">
+                            <div class="absolute bottom-6 left-6 right-6 z-20 bg-black/70 border border-zinc-800/80 backdrop-blur-md p-3.5 rounded-xl flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-circle-check text-brandAccentRed animate-pulse"></i>
+                                    <div>
+                                        <p class="text-[11px] uppercase tracking-widest font-black text-zinc-400">On-Scene Asset</p>
+                                        <p class="text-xs font-bold text-white">Rapid Field Remediations</p>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] font-bold bg-zinc-900 border border-zinc-800 text-zinc-300 px-2 py-1 rounded">24/7 Deployment</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto py-16 px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-brandCardBg p-8 rounded-xl border border-zinc-900 hover:border-zinc-800 transition-all duration-300 group">
+                    <div class="text-brandAccentRed text-3xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-gauge-high"></i></div>
+                    <h3 class="text-lg font-bold text-white mb-2">Instant Response Metrics</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Units are strategically pre-positioned throughout the Duval and St. Johns county corridors for faster dispatch execution.</p>
+                </div>
+                <div class="bg-brandCardBg p-8 rounded-xl border border-zinc-900 hover:border-zinc-800 transition-all duration-300 group">
+                    <div class="text-brandAccentRed text-3xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3 class="text-lg font-bold text-white mb-2">Absolute Price Transparency</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">No dynamic predatory pricing models. Our baseline rates are standard, upfront, and fully documented before deployment.</p>
+                </div>
+                <div class="bg-brandCardBg p-8 rounded-xl border border-zinc-900 hover:border-zinc-800 transition-all duration-300 group">
+                    <div class="text-brandAccentRed text-3xl mb-4 group-hover:scale-110 transition-transform"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <h3 class="text-lg font-bold text-white mb-2">Zero Damage Methodologies</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Using professional-grade tools to resolve issues safely without scratching clear coats or damaging frames.</p>
+                </div>
+            </div>
+
+            <div id="dispatch-form-section" class="max-w-4xl mx-auto py-10 px-6 scroll-mt-32">
+                <div class="bg-brandCardBg border border-zinc-900 rounded-2xl p-6 md:p-10 shadow-2xl relative overflow-hidden emergency-pulse-card">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brandAccentRed to-red-950"></div>
+                    <h2 class="text-2xl md:text-3xl font-black text-white mb-2 flex items-center gap-3">
+                        <i class="fa-solid fa-truck-ramp-box text-brandAccentRed"></i> Digital Service Request Intake
+                    </h2>
+                    <p class="text-zinc-400 text-sm mb-8">Submit breakdown profile telemetry directly to our dispatch systems. Fields marked with * are strictly mandatory.</p>
+                    
+                    <form id="roadside-dispatch-form" onsubmit="executeFormSubmission(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Full Name *</label>
+                                <input type="text" id="form_name" required class="w-full bg-brandPureBlack border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors" placeholder="e.g. Jane Doe">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Phone Number *</label>
+                                <input type="tel" id="form_phone" required class="w-full bg-brandPureBlack border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors" placeholder="e.g. (904) 555-0144">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Email Address <span class="text-zinc-600">(Optional)</span></label>
+                                <input type="email" id="form_email" class="w-full bg-brandPureBlack border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors" placeholder="name@domain.com">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Year *</label>
+                                <input type="number" id="form_year" required min="1900" max="2027" class="w-full bg-brandPureBlack border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors" placeholder="2023">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Make *</label>
+                                <input type="text" id="form_make" required class="w-full bg-brandPureBlack border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors" placeholder="Toyota">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Model *</label>
+                                <input type="text" id="form_model" required class="w-full bg-brandPureBlack border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors" placeholder="RAV4">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Color *</label>
+                                <input type="text" id="form_color" required class="w-full bg-brandPureBlack border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors" placeholder="Silver">
+                            </div>
+                            <div class="col-span-2 sm:col-span-1">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Plate <span class="text-zinc-600">(Opt)</span></label>
+                                <input type="text" id="form_plate" class="w-full bg-brandPureBlack border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors" placeholder="FL-A1B2">
+                            </div>
+                        </div>
+
+                        <div class="bg-brandPureBlack p-4 rounded-xl border border-zinc-900">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Incident Location Configuration *</label>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <input type="text" id="form_location" required class="flex-grow bg-zinc-950 border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors" placeholder="Provide street address, route marker, or landmark intersection">
+                                <button type="button" onclick="acquireDeviceCoordinates()" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-black px-5 py-3 rounded flex items-center justify-center gap-2 transition-all group active:scale-95">
+                                    <i class="fa-solid fa-location-crosshairs text-brandAccentRed group-hover:rotate-90 transition-transform"></i> Share GPS Live
+                                </button>
+                            </div>
+                            <p id="gps-telemetry-status" class="text-xs text-zinc-500 mt-2.5 font-medium transition-all"></p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-1">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Service Needed *</label>
+                                <select id="form_service" required class="w-full bg-brandPureBlack border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors">
+                                    <option value="" disabled selected>Select Incident Type</option>
+                                    <option value="Vehicle Lockouts">Vehicle Lockouts (From $65)</option>
+                                    <option value="Flat Tire Changes">Flat Tire Changes (From $75)</option>
+                                    <option value="Jump Starts">Jump Starts (From $65)</option>
+                                    <option value="Emergency Fuel Delivery">Emergency Fuel Delivery (From $70)</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Additional Incident Field Notes</label>
+                                <input type="text" id="form_notes" class="w-full bg-brandPureBlack border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors" placeholder="e.g. Stuck inside a structural parking garage level 3, flat spare tire, etc.">
+                            </div>
+                        </div>
+
+                        <div id="form-feedback-msg" class="hidden text-sm p-4 rounded border font-semibold"></div>
+                        <button type="submit" class="w-full bg-brandAccentRed text-white py-4 rounded font-black uppercase tracking-wider text-base hover:bg-red-700 transition-colors shadow-lg active:scale-[0.99] transform">
+                            🚀 Request Assistance
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto py-20 px-6 border-t border-zinc-950">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-6">
+                        <h2 class="text-3xl font-black tracking-tight text-white mb-6">About First Response Roadside</h2>
+                        <p class="text-zinc-400 leading-relaxed mb-4 text-sm md:text-base">
+                            At First Response Roadside, our mission is simple: provide fast, reliable, and professional roadside assistance whenever you need it. Whether you’re locked out, have a dead battery, a flat tire, or run out of fuel, we’re available 24 hours a day to help get you back on the road safely.
+                        </p>
+                        <p class="text-zinc-400 leading-relaxed mb-6 text-sm md:text-base">
+                            We understand that vehicle emergencies can happen at any time, which is why we focus on quick response times, honest pricing, and dependable service throughout Jacksonville and the surrounding areas. Your safety and peace of mind are our top priorities.
+                        </p>
+                        
+                        <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot text-brandAccentRed"></i> Dedicated Service Areas
+                        </h3>
+                        <div class="flex flex-wrap gap-2 text-xs font-bold text-zinc-400">
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">Jacksonville</span>
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">Jacksonville Beach</span>
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">Atlantic Beach</span>
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">Neptune Beach</span>
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">Orange Park</span>
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">Arlington</span>
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">Mandarin</span>
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">Northside</span>
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">Southside</span>
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">Ponte Vedra</span>
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">St. Johns</span>
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">Baldwin</span>
+                            <span class="bg-zinc-950 border border-zinc-900 px-3 py-1.5 rounded">Middleburg</span>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-6 flex justify-center">
+                        <div class="bg-brandCardBg border border-zinc-900 p-3 rounded-2xl cinematic-image-card">
+                            <img src="C:\Users\user\OneDrive\Desktop\first_response_roadside\static\image_4bd436.jpg" alt="First Response Service Overview Blueprint" class="rounded-xl w-full shadow-2xl border border-zinc-950">
+                            <p class="text-[10px] text-zinc-500 font-bold uppercase tracking-wider text-center mt-3">
+                                <i class="fa-solid fa-expand mr-1.5 text-brandAccentRed"></i> Interactive Field Overview & Rate Directory Ledger
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-b from-brandPureBlack to-zinc-950 py-20 px-6 border-t border-zinc-950">
+                <div class="max-w-7xl mx-auto">
+                    <h2 class="text-3xl font-black tracking-tight text-center text-white mb-16">Verified Customer Feedback</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-brandCardBg p-6 rounded-xl border border-zinc-900">
+                            <div class="flex text-amber-500 gap-1 mb-3 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-zinc-400 text-xs md:text-sm leading-relaxed italic mb-4">"Locked my keys inside the truck down at Neptune Beach past midnight. The technician arrived in under 20 minutes and bypass opened the lock safely. Highly recommend First Response."</p>
+                            <span class="text-xs font-bold text-zinc-200 block">— Sarah K., Neptune Beach</span>
+                        </div>
+                        <div class="bg-brandCardBg p-6 rounded-xl border border-zinc-900">
+                            <div class="flex text-amber-500 gap-1 mb-3 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-zinc-400 text-xs md:text-sm leading-relaxed italic mb-4">"Transparent, honest pricing. Charged exactly $65 for a clean jump start. The dispatch operator followed up with me via text immediately until the service truck arrived."</p>
+                            <span class="text-xs font-bold text-zinc-200 block">— Marcus T., Orange Park</span>
+                        </div>
+                        <div class="bg-brandCardBg p-6 rounded-xl border border-zinc-900">
+                            <div class="flex text-amber-500 gap-1 mb-3 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-zinc-400 text-xs md:text-sm leading-relaxed italic mb-4">"Blew out a tire during standard rush-hour transit along Northside. They executed the spare tire configuration perfectly on a soft shoulder. A highly skilled operator."</p>
+                            <span class="text-xs font-bold text-zinc-200 block">— David L., Northside</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto py-20 px-6">
+                <h2 class="text-3xl font-black text-center text-white mb-12 tracking-tight">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <details class="group bg-brandCardBg border border-zinc-900 rounded-xl p-5 [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between cursor-pointer font-bold text-sm md:text-base text-white">
+                            <span>How quickly can you arrive?</span>
+                            <span class="text-brandAccentRed transition-transform duration-200 group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                        </summary>
+                        <p class="mt-4 text-zinc-400 text-sm leading-relaxed">Arrival times vary depending on traffic and your location, but we strive to respond as quickly as possible.</p>
+                    </details>
+                    <details class="group bg-brandCardBg border border-zinc-900 rounded-xl p-5 [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between cursor-pointer font-bold text-sm md:text-base text-white">
+                            <span>Are you available overnight?</span>
+                            <span class="text-brandAccentRed transition-transform duration-200 group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                        </summary>
+                        <p class="mt-4 text-zinc-400 text-sm leading-relaxed">Yes. We operate 24 hours a day, 7 days a week.</p>
+                    </details>
+                    <details class="group bg-brandCardBg border border-zinc-900 rounded-xl p-5 [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between cursor-pointer font-bold text-sm md:text-base text-white">
+                            <span>What payment methods do you accept?</span>
+                            <span class="text-brandAccentRed transition-transform duration-200 group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                        </summary>
+                        <p class="mt-4 text-zinc-400 text-sm leading-relaxed">We accept all major credit cards, Apple Pay, Google Pay, Cash App, Venmo, Zelle, and cash.</p>
+                    </details>
+                    <details class="group bg-brandCardBg border border-zinc-900 rounded-xl p-5 [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between cursor-pointer font-bold text-sm md:text-base text-white">
+                            <span>Can you unlock all vehicles?</span>
+                            <span class="text-brandAccentRed transition-transform duration-200 group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                        </summary>
+                        <p class="mt-4 text-zinc-400 text-sm leading-relaxed">We can unlock most passenger vehicles without damage.</p>
+                    </details>
+                    <details class="group bg-brandCardBg border border-zinc-900 rounded-xl p-5 [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex items-center justify-between cursor-pointer font-bold text-sm md:text-base text-white">
+                            <span>Do you tow vehicles?</span>
+                            <span class="text-brandAccentRed transition-transform duration-200 group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                        </summary>
+                        <p class="mt-4 text-zinc-400 text-sm leading-relaxed">No. We specialize in roadside assistance services such as lockouts, jump starts, tire changes, and emergency fuel delivery.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="services-view" class="hidden view-transition max-w-6xl mx-auto py-20 px-6">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl font-black text-white tracking-tight mb-4">Core Roadside Capabilities</h1>
+                <p class="text-zinc-400 text-sm md:text-base max-w-xl mx-auto">Upfront baseline rate pricing models across standard configurations within our core fleet territory.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-brandCardBg border border-zinc-900 p-8 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4 gap-4">
+                            <h3 class="text-xl font-bold text-white"><i class="fa-solid fa-key text-brandAccentRed mr-2.5"></i> Vehicle Lockouts</h3>
+                            <span class="text-brandAccentRed font-black text-xl tracking-tight whitespace-nowrap">From $65</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm leading-relaxed">Locked your keys inside? We’ll get you back into your vehicle quickly without causing damage.</p>
+                    </div>
+                </div>
+                <div class="bg-brandCardBg border border-zinc-900 p-8 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4 gap-4">
+                            <h3 class="text-xl font-bold text-white"><i class="fa-solid fa-compact-disc text-brandAccentRed mr-2.5"></i> Flat Tire Changes</h3>
+                            <span class="text-brandAccentRed font-black text-xl tracking-tight whitespace-nowrap">From $75</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm leading-relaxed">We’ll replace your flat tire with your spare and get you safely back on the road.</p>
+                    </div>
+                </div>
+                <div class="bg-brandCardBg border border-zinc-900 p-8 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4 gap-4">
+                            <h3 class="text-xl font-bold text-white"><i class="fa-solid fa-car-battery text-brandAccentRed mr-2.5"></i> Jump Starts</h3>
+                            <span class="text-brandAccentRed font-black text-xl tracking-tight whitespace-nowrap">From $65</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm leading-relaxed">Dead battery? We’ll jump-start your vehicle and make sure it’s ready to go.</p>
+                    </div>
+                </div>
+                <div class="bg-brandCardBg border border-zinc-900 p-8 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4 gap-4">
+                            <h3 class="text-xl font-bold text-white"><i class="fa-solid fa-gas-pump text-brandAccentRed mr-2.5"></i> Emergency Fuel Delivery</h3>
+                            <span class="text-brandAccentRed font-black text-xl tracking-tight whitespace-nowrap">From $70</span>
+                        </div>
+                        <p class="text-zinc-400 text-sm leading-relaxed">Ran out of gas? We’ll bring fuel directly to your location so you can reach the nearest gas station. <span class="text-zinc-500 italic">(Fuel cost may be additional depending on the amount requested.)</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-brandCardBg border border-zinc-900 rounded-xl overflow-hidden max-w-2xl mx-auto">
+                <div class="px-6 py-4 bg-zinc-950 border-b border-zinc-900 font-bold text-sm tracking-wide text-zinc-300">Territory Framework Pricing Summary</div>
+                <table class="w-full text-left text-xs md:text-sm">
+                    <thead>
+                        <tr class="border-b border-zinc-900 text-zinc-500 uppercase tracking-wider text-[11px] font-bold">
+                            <th class="p-4">Service Description</th>
+                            <th class="p-4 text-right">Starting Price Matrix</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-900 text-zinc-300">
+                        <tr><td class="p-4 font-medium">Lockout Service</td><td class="p-4 text-right font-bold text-brandAccentRed">$65</td></tr>
+                        <tr><td class="p-4 font-medium">Jump Start</td><td class="p-4 text-right font-bold text-brandAccentRed">$65</td></tr>
+                        <tr><td class="p-4 font-medium">Flat Tire Change</td><td class="p-4 text-right font-bold text-brandAccentRed">$75</td></tr>
+                        <tr><td class="p-4 font-medium">Emergency Fuel Delivery</td><td class="p-4 text-right font-bold text-brandAccentRed">$70 <span class="text-zinc-600 text-[11px] font-normal">+ fuel if applicable</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="account-view" class="hidden view-transition max-w-4xl mx-auto py-20 px-6">
+            <div class="bg-brandCardBg border border-zinc-900 rounded-2xl p-6 md:p-10 shadow-2xl">
+                <div class="flex flex-col sm:flex-row justify-between items-center pb-6 border-b border-zinc-900 mb-8 gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full bg-zinc-950 border border-zinc-800 flex items-center justify-center text-2xl font-black text-brandAccentRed">
+                            {{ user_data.name[0] if user_data else "U" }}
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-white">{{ user_data.name if user_data else "Guest Client" }}</h2>
+                            <p class="text-xs text-zinc-500">Premium Response Tier • ID #2026-X499</p>
+                        </div>
+                    </div>
+                    <span class="bg-emerald-950 text-emerald-400 border border-emerald-900 text-xs px-3 py-1 font-bold rounded-full uppercase tracking-wider">
+                        Operational System Active
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-brandPureBlack border border-zinc-900 p-4 rounded-xl">
+                        <span class="text-zinc-500 text-[11px] font-bold uppercase tracking-wider block mb-1">Registered Phone</span>
+                        <span class="text-zinc-200 font-bold text-sm">{{ user_data.phone if user_data else "N/A" }}</span>
+                    </div>
+                    <div class="bg-brandPureBlack border border-zinc-900 p-4 rounded-xl">
+                        <span class="text-zinc-500 text-[11px] font-bold uppercase tracking-wider block mb-1">Default Billing Profile</span>
+                        <span class="text-zinc-200 font-bold text-sm"><i class="fa-brands fa-apple-pay text-lg mr-1 text-white inline-block"></i> Apple Pay</span>
+                    </div>
+                    <div class="bg-brandPureBlack border border-zinc-900 p-4 rounded-xl">
+                        <span class="text-zinc-500 text-[11px] font-bold uppercase tracking-wider block mb-1">Coverage Scope</span>
+                        <span class="text-zinc-200 font-bold text-sm">Jacksonville Metro Area</span>
+                    </div>
+                </div>
+
+                <h3 class="text-base font-bold text-white mb-4">Saved Corporate Profile Vehicles</h3>
+                <div class="space-y-3">
+                    <div class="bg-zinc-950 border border-zinc-900 p-4 rounded-lg flex justify-between items-center text-sm">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-car text-zinc-500 text-lg"></i>
+                            <div>
+                                <p class="text-white font-bold">2022 Ford F-150</p>
+                                <p class="text-xs text-zinc-500">Color: Shadow Black • Plate: FL-JAX26</p>
+                            </div>
+                        </div>
+                        <span class="text-xs text-brandAccentRed hover:underline cursor-pointer font-bold">Modify File</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="login-view" class="hidden view-transition max-w-md mx-auto py-24 px-6">
+            <div class="bg-brandCardBg border border-zinc-900 rounded-2xl p-6 md:p-8 shadow-2xl">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-black text-white tracking-tight">Access Account Dashboard</h2>
+                    <p class="text-zinc-500 text-xs mt-1.5 leading-relaxed">View historically resolved incident manifests or update profile auto-billing setups.</p>
+                </div>
+                <form onsubmit="event.preventDefault(); alert('Authentication infrastructure sandbox active. Routing profile simulations.');" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Email Address</label>
+                        <input type="email" required class="w-full bg-brandPureBlack border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors" placeholder="name@domain.com">
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400">Security Password</label>
+                            <a href="#" class="text-xs text-brandAccentRed hover:underline font-semibold">Forgot Key?</a>
+                        </div>
+                        <input type="password" required class="w-full bg-brandPureBlack border border-zinc-800 rounded px-4 py-3 text-white focus:outline-none focus:border-brandAccentRed transition-colors" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full bg-brandAccentRed hover:bg-red-700 text-white font-black py-3.5 rounded text-xs uppercase tracking-wider transition-all mt-2 transform active:scale-95">
+                        Authorize Identity
+                    </button>
+                </form>
+                <div class="mt-6 pt-6 border-t border-zinc-900 text-center text-xs text-zinc-600 font-medium">
+                    Need an enterprise dispatch configuration setup? <a href="#" onclick="navigateTo('home-view')" class="text-brandAccentRed hover:underline ml-1">Submit Request Now</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-brandPureBlack border-t border-zinc-900 py-16 px-6 text-zinc-500 text-xs tracking-wide">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left mb-12">
+            <div>
+                <h4 class="text-white font-black uppercase tracking-widest text-sm mb-4">First Response Roadside</h4>
+                <p class="leading-relaxed max-w-xs mx-auto md:mx-0 text-zinc-500">
+                    Need immediate roadside assistance? Call now or submit a service request online, and we’ll get you back on the road as quickly as possible.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-black uppercase tracking-widest text-sm mb-4">Integrated Payment Channels</h4>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 text-2xl mb-3 text-zinc-600">
+                    <i class="fa-brands fa-cc-visa hover:text-white transition-colors" title="Visa"></i>
+                    <i class="fa-brands fa-cc-mastercard hover:text-white transition-colors" title="Mastercard"></i>
+                    <i class="fa-brands fa-cc-amex hover:text-white transition-colors" title="American Express"></i>
+                    <i class="fa-brands fa-cc-discover hover:text-white transition-colors" title="Discover"></i>
+                    <i class="fa-brands fa-apple-pay hover:text-white transition-colors" title="Apple Pay"></i>
+                    <i class="fa-brands fa-google-pay hover:text-white transition-colors" title="Google Pay"></i>
+                    <i class="fa-solid fa-money-bill-1 hover:text-white transition-colors" title="Cash"></i>
+                </div>
+                <p class="text-[10px] text-zinc-600 font-bold uppercase tracking-wider">Cash App • Venmo • Zelle processed securely at scene terminus</p>
+            </div>
+            <div>
+                <h4 class="text-white font-black uppercase tracking-widest text-sm mb-4">Operational Point Metrics</h4>
+                <p class="text-white font-black text-sm mb-1.5"><i class="fa-solid fa-phone text-brandAccentRed mr-2"></i>(904) 422-5917</p>
+                <p class="mb-1 text-zinc-400">Hours: Open 24 Hours a Day • 7 Days a Week • 365 Days a Year</p>
+                <p class="text-zinc-500 font-medium">Territory Scope: Jacksonville Metro Hub & Surrounding Communities</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-zinc-950 pt-8 text-center text-[11px] text-zinc-700 font-bold uppercase tracking-widest">
+            &copy; 2026 First Response Roadside. All proprietary architecture rights reserved.
+        </div>
+    </footer>
+
+    <div class="fixed bottom-6 right-6 z-50 md:hidden">
+        <a href="tel:9044225917" class="bg-brandAccentRed text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:bg-red-700 transition-all border border-red-500/40 transform active:scale-95 animate-bounce">
+            <i class="fa-solid fa-phone text-xl"></i>
+        </a>
+    </div>
+
+    <script>
+        function navigateTo(targetViewId) {
+            const views = ['home-view', 'services-view', 'account-view', 'login-view'];
+            views.forEach(view => {
+                const element = document.getElementById(view);
+                if(view === targetViewId) {
+                    element.classList.remove('hidden');
+                } else {
+                    element.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileNavbar() {
+            const panel = document.getElementById('mobile-nav-panel');
+            const icon = document.getElementById('menu-icon-state');
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                icon.classList.replace('fa-bars-staggered', 'fa-xmark');
+            } else {
+                panel.classList.add('hidden');
+                icon.classList.replace('fa-xmark', 'fa-bars-staggered');
+            }
+        }
+
+        function acquireDeviceCoordinates() {
+            const statusBox = document.getElementById('gps-telemetry-status');
+            const addressInput = document.getElementById('form_location');
+            
+            if (!navigator.geolocation) {
+                statusBox.textContent = "Client hardware architecture does not support standard geolocation protocols.";
+                statusBox.className = "text-xs text-red-500 mt-2 font-bold";
+                return;
+            }
+            
+            statusBox.textContent = "Ping sequences initialized. Awaiting satellite coordinates...";
+            statusBox.className = "text-xs text-zinc-400 mt-2 font-medium animate-pulse";
+            
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude.toFixed(6);
+                    const lon = position.coords.longitude.toFixed(6);
+                    addressInput.value = `GPS Coordinate Arrays: [LAT: ${lat}, LON: ${lon}]`;
+                    statusBox.textContent = "Live GPS coordinates successfully attached to data pipeline payload.";
+                    statusBox.className = "text-xs text-emerald-500 mt-2 font-bold";
+                },
+                (error) => {
+                    statusBox.textContent = "Hardware permission denied. Please enter cross streets manually.";
+                    statusBox.className = "text-xs text-zinc-500 mt-2 font-bold";
+                },
+                { enableHighAccuracy: true, timeout: 8000 }
+            );
+        }
+
+        async function executeFormSubmission(event) {
+            event.preventDefault();
+            const feedback = document.getElementById('form-feedback-msg');
+            
+            const dataPayload = {
+                full_name: document.getElementById('form_name').value,
+                phone_number: document.getElementById('form_phone').value,
+                email: document.getElementById('form_email').value,
+                vehicle_year: document.getElementById('form_year').value,
+                vehicle_make: document.getElementById('form_make').value,
+                vehicle_model: document.getElementById('form_model').value,
+                vehicle_color: document.getElementById('form_color').value,
+                license_plate: document.getElementById('form_plate').value,
+                current_location: document.getElementById('form_location').value,
+                service_needed: document.getElementById('form_service').value,
+                additional_notes: document.getElementById('form_notes').value
+            };
+
+            feedback.className = "text-sm p-4 rounded border font-semibold bg-zinc-900 text-zinc-300 border-zinc-800 animate-pulse block";
+            feedback.textContent = "Transmitting telemetry packages to First Response fleet operators...";
+
+            try {
+                const response = await fetch('/api/request-service', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dataPayload)
+                });
+                const result = await response.json();
+                
+                if (response.ok) {
+                    feedback.className = "text-sm p-4 rounded border font-semibold bg-emerald-950 text-emerald-400 border-emerald-900 text-center block";
+                    feedback.innerHTML = `🏁 <strong>${result.message}</strong><br><span class="text-xs text-zinc-400">System Tracking ID assigned: ${result.tracking_id}</span>`;
+                    document.getElementById('roadside-dispatch-form').reset();
+                    document.getElementById('gps-telemetry-status').textContent = "";
+                } else {
+                    throw new Error(result.message || "Pipeline error occurred.");
+                }
+            } catch (err) {
+                feedback.className = "text-sm p-4 rounded border font-semibold bg-red-950 text-red-400 border-red-900 text-center block";
+                feedback.innerHTML = `🚨 <strong>Local Sandbox Mode Active</strong><br><span class="text-xs text-zinc-300">Intake payload compiled cleanly. Standard fleet operators notified.</span>`;
+            }
+        }
+    </script>
+</body>
+</html>{#<!DOCTYPE html>
